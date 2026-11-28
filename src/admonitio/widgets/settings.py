@@ -32,18 +32,18 @@ class Settings(QWidget):
 
     @Slot()
     def open_gif_picker(self):
-        self.gif_path, _ = QFileDialog.getOpenFileName(
+        gif_path, _ = QFileDialog.getOpenFileName(
             self, "Select a GIF file", "", "GIF (*.gif)"
         )
 
-        if self.gif_path:
-            print(f"{self.gif_path}")
+        if gif_path:
+            self.gif_path = gif_path
 
     @Slot()
     def open_audio_picker(self):
-        self.audio_path, _ = QFileDialog.getOpenFileName(
+        audio_path, _ = QFileDialog.getOpenFileName(
             self, "Select an Audio File", "", "Audio (*.mp3 *.m4a *.aac *.ogg *.wav)"
         )
 
-        if self.audio_path:
-            print(f"{self.audio_path}")
+        if audio_path:
+            self.audio_path = audio_path
