@@ -1,4 +1,4 @@
-from PySide6.QtCore import Qt, Slot
+from PySide6.QtCore import Qt, Signal, Slot
 from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
@@ -9,6 +9,9 @@ from PySide6.QtWidgets import (
 
 
 class Settings(QWidget):
+    gif_changed_signal = Signal(str)
+    audio_changed_signal = Signal(str)
+
     def __init__(self):
         super().__init__()
 
@@ -38,6 +41,7 @@ class Settings(QWidget):
 
         if gif_path:
             self.gif_path = gif_path
+            self.gif_changed_signal.emit(gif_path)
 
     @Slot()
     def open_audio_picker(self):
@@ -47,3 +51,4 @@ class Settings(QWidget):
 
         if audio_path:
             self.audio_path = audio_path
+            self.audio_changed_signal.emit(audio_path)
