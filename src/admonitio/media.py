@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+from PySide6.QtCore import QUrl
 from PySide6.QtGui import QMovie, Qt
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
@@ -21,6 +22,9 @@ class Media(QWidget):
         self.settings = settings
         self.events = event
         self.event_type = self.events.button.currentIndex()
+
+        self.settings.gif_changed_signal.connect(self.update_gif)
+        self.settings.audio_changed_signal.connect(self.update_audio)
 
         self.GIF_PATH = None
         self.AUDIO_PATH = None
@@ -87,3 +91,9 @@ class Media(QWidget):
         if self.event_type == 1 and frame == self.movie.frameCount() - 1:
             self.movie.stop()
             self.hide()
+
+    def update_gif(self, gif_path):
+        self.movie.setFileName(gif_path)
+
+    def update_audio(self, audio_path):
+        self.player.setSource(QUrl.fromLocalFile(audio_path))
