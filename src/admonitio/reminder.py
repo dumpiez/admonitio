@@ -31,20 +31,20 @@ class Reminder(QObject):
             # FIXED INTERVAL CONFIGURATION
 
             # default interval - turns interval into minutes
-            # self.interval = self.configuration.intervals.interval.value() * 60000
+            self.interval = self.configuration.intervals.interval.value() * 60000
 
             # for debugging purposes - turns interval into seconds
-            self.interval = self.configuration.intervals.interval.value() * 1000
+            # self.interval = self.configuration.intervals.interval.value() * 1000
         else:
             self.timer.setSingleShot(True)
 
             # RANDOM INTERVAL CONFIGURATION
 
             # default interval - range is 1 second to 1 hour
-            # self.interval = randint(1000, 3_600_000)
+            self.interval = randint(1000, 3_600_000)
 
             # for debugging purposes - range is 1 to 10 seconds
-            self.interval = randint(1000, 10000)
+            # self.interval = randint(1000, 10000)
 
         self.timer.start(self.interval)
 
