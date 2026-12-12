@@ -1,5 +1,8 @@
+import sys
+from pathlib import Path
+
 from PySide6.QtCore import Qt, QTimer, Slot
-from PySide6.QtGui import QAction
+from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon, QVBoxLayout, QWidget
 
 from admonitio.reminder import Reminder
@@ -18,6 +21,12 @@ class MainWindow(QWidget):
 
         layout = QVBoxLayout()
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        # set ASSETS_DIR depending on whether running development or pyinstaller
+        if getattr(sys, "frozen", False):
+            self.ASSETS_DIR = Path(sys._MEIPASS) / "assets"  # pyright: ignore[reportAttributeAccessIssue]
+        else:
+            self.ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
 
         self.menu = QMenu()
         self.title = Title()
@@ -39,6 +48,7 @@ class MainWindow(QWidget):
         self.menu.addSeparator()
         self.menu.addAction(quit_app)
 
+        self.tray.setIcon(QIcon(str(self.ASSETS_DIR / "icon.ico")))
         self.tray.setContextMenu(self.menu)
         self.tray.setToolTip("Admonitio")
         self.tray.setVisible(self.settings.tray_toggle.isChecked())

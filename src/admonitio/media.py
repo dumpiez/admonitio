@@ -34,7 +34,7 @@ class Media(QWidget):
         if self.settings.audio_path:
             self.AUDIO_PATH = self.settings.audio_path
 
-        # check whether its running pyinstaller or development
+        # set ASSETS_DIR depending on whether running development or pyinstaller
         if getattr(sys, "frozen", False):
             self.ASSETS_DIR = Path(sys._MEIPASS) / "assets"  # pyright: ignore[reportAttributeAccessIssue]
         else:
