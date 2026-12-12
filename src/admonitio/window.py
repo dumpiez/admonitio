@@ -13,7 +13,7 @@ from admonitio.widgets.title import Title
 
 
 class MainWindow(QWidget):
-    def __init__(self):
+    def __init__(self, debug=False):
         super().__init__()
 
         self.setWindowTitle("Admonitio")
@@ -33,7 +33,9 @@ class MainWindow(QWidget):
         self.configuration = Configuration()
         self.switch = Switch()
         self.settings = Settings()
-        self.reminder = Reminder(self.switch, self.configuration, self.settings)
+        self.reminder = Reminder(
+            self.switch, self.configuration, self.settings, debug=debug
+        )
         self.timer = QTimer(self)
         self.tray = QSystemTrayIcon(self)
 

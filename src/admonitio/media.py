@@ -11,7 +11,7 @@ from admonitio.widgets.settings import Settings
 
 
 class Media(QWidget):
-    def __init__(self, event: Events, settings: Settings):
+    def __init__(self, event: Events, settings: Settings, debug=False):
         super().__init__()
 
         self.setWindowFlags(
