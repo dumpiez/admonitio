@@ -59,7 +59,7 @@ class Media(QWidget):
 
         if not self.AUDIO_PATH:
             self.AUDIO_PATH = self.ASSETS_DIR / "jumpscare.mp3"
-        self.player.setSource(str(self.AUDIO_PATH))
+        self.player.setSource(QUrl.fromLocalFile(str(self.AUDIO_PATH)))
 
         self.player.setAudioOutput(self.audio)
 
