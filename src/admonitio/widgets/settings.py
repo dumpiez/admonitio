@@ -19,13 +19,13 @@ class Settings(QWidget):
         self.audio_path = None
 
         self.tray_toggle = QCheckBox("Minimize to system tray")
-        self.tray_toggle.setChecked(True)
+        self.tray_toggle.setChecked(False)
 
         self.gif_picker = QPushButton("Change GIF")
         self.audio_picker = QPushButton("Change Audio")
 
         layout = QHBoxLayout(self)
-        layout.setAlignment(Qt.AlignmentFlag.AlignRight)
+        layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
         layout.addWidget(self.tray_toggle)
         layout.addWidget(self.gif_picker)
         layout.addWidget(self.audio_picker)
