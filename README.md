@@ -79,11 +79,28 @@ cd admonitio
 uv sync
 ```
 
-3. run the application
+3. run the application (in development mode)
 
 ```sh
-uv run python -m admonitio.main
+uv run python -m admonitio.main --debug
 ```
 
 a new window should appear, where you can configure and start the
 application!
+
+if you're testing for features, you can add the `--debug` parameter when running the app
+to change the interval from minutes/hours into only seconds, making it
+take way less time to test out features!
+
+4. make the executable
+
+for windows..
+```sh
+uv run pyinstaller --name admonitio --windowed --paths src --add-data "assets;assets" src/admonitio/main.py
+```
+
+for linux..
+```sh
+uv run pyinstaller --name admonitio --windowed --paths src --add-data "assets:assets" src/admonitio/main.py
+```
+
